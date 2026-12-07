@@ -1,7 +1,8 @@
 -- ============================================================================
 -- 02_load_staging.sql
 -- Impor dataset CSV hasil deduplikasi (combined_clean.csv) ke tabel staging
--- Catatan: jalankan klien dengan opsi --local-infile=1
+-- Catatan: jalankan perintah mysql dari root direktori repositori ini
+-- agar path relatif './combined_clean.csv' terbaca, dengan opsi --local-infile=1
 -- ============================================================================
 
 USE logistik_db;
@@ -13,7 +14,7 @@ SET GLOBAL local_infile = 1;
 TRUNCATE TABLE stg_shipments;
 
 -- Impor 1.000.000 baris dari combined_clean.csv (format line ending CRLF \r\n)
-LOAD DATA LOCAL INFILE '/Users/test/Downloads/Cleann/combined_clean.csv'
+LOAD DATA LOCAL INFILE './combined_clean.csv'
 INTO TABLE stg_shipments
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ','
