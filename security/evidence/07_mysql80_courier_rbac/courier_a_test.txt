@@ -1,0 +1,105 @@
+mysql> SELECT VERSION(), @@port, USER(), CURRENT_USER(), CURRENT_ROLE()\G
+*************************** 1. row ***************************
+     VERSION(): 8.0.46
+        @@port: 3307
+        USER(): lt_courier_a_demo@localhost
+CURRENT_USER(): lt_courier_a_demo@localhost
+CURRENT_ROLE(): `lt_role_courier`@`%`
+1 row in set (0.00 sec)
+
+mysql> CALL logistik_db.sp_courier_get_shipments(NULL);
++------------+--------------------+--------------------+-------------------+-----------------------+
+| awb        | destination_branch | pickup_status      | delivery_status   | requested_pickup_date |
++------------+--------------------+--------------------+-------------------+-----------------------+
+| AWB0000088 | MDN                | picked             | diterima          | 2025-09-03            |
+| AWB0000115 | LOP                | picked             | diterima          | 2025-11-01            |
+| AWB0000150 | JOG                | picked             | dalam pengiriman  | 2025-02-11            |
+| AWB0000227 | LOP                | shipment not ready | NULL              | 2025-07-28            |
+| AWB0000271 | DPS                | picked             | sukses pengiriman | 2025-05-08            |
++------------+--------------------+--------------------+-------------------+-----------------------+
+5 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CALL logistik_db.sp_courier_get_shipments('AWB_MILIK_A');
+Empty set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> CALL logistik_db.sp_courier_get_shipments('AWB0000088');
++------------+--------------------+---------------+-----------------+-----------------------+
+| awb        | destination_branch | pickup_status | delivery_status | requested_pickup_date |
++------------+--------------------+---------------+-----------------+-----------------------+
+| AWB0000088 | MDN                | picked        | diterima        | 2025-09-03            |
++------------+--------------------+---------------+-----------------+-----------------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> CALL logistik_db.sp_courier_get_shipments('AWB0000279');
+Empty set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> CALL logistik_db.sp_courier_get_shipments('AWB0000656');
+Empty set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT awb FROM logistik_db.shipments LIMIT 5;
+ERROR 1142 (42000): SELECT command denied to user 'lt_courier_a_demo'@'localhost' for table 'shipments'
+mysql> SELECT * FROM logistik_db.courier_assignments;
+ERROR 1142 (42000): SELECT command denied to user 'lt_courier_a_demo'@'localhost' for table 'courier_assignments'
+mysql> SELECT * FROM logistik_db.stg_shipments LIMIT 1;
+ERROR 1142 (42000): SELECT command denied to user 'lt_courier_a_demo'@'localhost' for table 'stg_shipments'
+mysql> SELECT * FROM logistik_db.log_audit LIMIT 1;
+ERROR 1142 (42000): SELECT command denied to user 'lt_courier_a_demo'@'localhost' for table 'log_audit'
+mysql> 
+mysql> CALL logistik_db.sp_staff_get_shipments(NULL);
+ERROR 1370 (42000): execute command denied to user 'lt_courier_a_demo'@'localhost' for routine 'logistik_db.sp_staff_get_shipments'
+mysql> CALL logistik_db.sp_shipper_get_shipments(NULL);
+ERROR 1370 (42000): execute command denied to user 'lt_courier_a_demo'@'localhost' for routine 'logistik_db.sp_shipper_get_shipments'
+mysql> CALL logistik_db.sp_get_shipments_by_branch('JKT', 5);
+ERROR 1370 (42000): execute command denied to user 'lt_courier_a_demo'@'localhost' for routine 'logistik_db.sp_get_shipments_by_branch'
+mysql> 
+mysql> UPDATE logistik_db.shipments
+    -> SET delivery_status_id = NULL
+    -> WHERE 1 = 0;
+ERROR 1142 (42000): UPDATE command denied to user 'lt_courier_a_demo'@'localhost' for table 'shipments'
+mysql> DELETE FROM logistik_db.shipments
+    -> WHERE 1 = 0;
+ERROR 1142 (42000): DELETE command denied to user 'lt_courier_a_demo'@'localhost' for table 'shipments'
+mysql> UPDATE logistik_db.courier_assignments
+    -> SET session_identity = 'test'
+    -> WHERE 1 = 0;
+ERROR 1142 (42000): UPDATE command denied to user 'lt_courier_a_demo'@'localhost' for table 'courier_assignments'
+mysql> 
+mysql> SELECT destination_address
+    -> FROM logistik_db.shipments
+    -> WHERE 1 = 0;
+ERROR 1142 (42000): SELECT command denied to user 'lt_courier_a_demo'@'localhost' for table 'shipments'
+mysql> SELECT shipper_address
+    -> FROM logistik_db.shipper_addresses
+    -> WHERE 1 = 0;
+ERROR 1142 (42000): SELECT command denied to user 'lt_courier_a_demo'@'localhost' for table 'shipper_addresses'
+mysql> 
+mysql> SHOW SESSION STATUS LIKE 'Ssl_version';
++---------------+---------+
+| Variable_name | Value   |
++---------------+---------+
+| Ssl_version   | TLSv1.3 |
++---------------+---------+
+1 row in set (0.00 sec)
+
+mysql> SHOW SESSION STATUS LIKE 'Ssl_cipher';
++---------------+------------------------+
+| Variable_name | Value                  |
++---------------+------------------------+
+| Ssl_cipher    | TLS_AES_256_GCM_SHA384 |
++---------------+------------------------+
+1 row in set (0.00 sec)
+
+mysql> 16_courier_a_tls
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '16_courier_a_tls' at line 1
+mysql> notee

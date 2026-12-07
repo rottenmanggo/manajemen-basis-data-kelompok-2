@@ -1,0 +1,112 @@
+mysql> SELECT VERSION(), @@port, USER(), CURRENT_USER(), CURRENT_ROLE()\G
+*************************** 1. row ***************************
+     VERSION(): 8.0.46
+        @@port: 3307
+        USER(): lt_shipper_a_demo@localhost
+CURRENT_USER(): lt_shipper_a_demo@localhost
+CURRENT_ROLE(): `lt_role_shipper`@`%`
+1 row in set (0.00 sec)
+
+mysql> CALL logistik_db.sp_shipper_get_shipments(NULL);
++------------+------------+--------------+--------------------+--------------------------+-----------------------+
+| awb        | shipper_id | shipper_name | pickup_status      | delivery_status          | requested_pickup_date |
++------------+------------+--------------+--------------------+--------------------------+-----------------------+
+| AWB0002515 |          1 | SellerA      | shipment not ready | NULL                     | 2025-03-28            |
+| AWB0004222 |          1 | SellerA      | picked             | delay pengiriman         | 2025-05-06            |
+| AWB0007896 |          1 | SellerA      | picked             | lost in transit          | 2025-12-13            |
+| AWB0009424 |          1 | SellerA      | picked             | sukses pengiriman        | 2025-06-23            |
+| AWB0015007 |          1 | SellerA      | picked             | dokumen tidak lengkap    | 2025-05-09            |
+| AWB0015023 |          1 | SellerA      | picked             | pending inspection       | 2025-04-15            |
+| AWB0020293 |          1 | SellerA      | picked             | dalam pengiriman         | 2025-02-02            |
+| AWB0022154 |          1 | SellerA      | picked             | sukses pengiriman        | 2025-09-12            |
+| AWB0029232 |          1 | SellerA      | picked             | manifest error           | 2025-04-19            |
+| AWB0030713 |          1 | SellerA      | picked             | diterima                 | 2025-11-16            |
+| AWB0035754 |          1 | SellerA      | picked             | tidak ada di gudang      | 2025-02-24            |
+| AWB0036695 |          1 | SellerA      | reschedule pickup  | NULL                     | 2025-09-21            |
+| AWB0037379 |          1 | SellerA      | picked             | manifest tidak ditemukan | 2025-03-25            |
+| AWB0048588 |          1 | SellerA      | picked             | penerima palsu           | 2025-04-26            |
+| AWB0053930 |          1 | SellerA      | picked             | diterima                 | 2025-03-20            |
+| AWB0054569 |          1 | SellerA      | picked             | diterima                 | 2025-06-10            |
+| AWB0056300 |          1 | SellerA      | picked             | dalam pengiriman         | 2025-06-12            |
+| AWB0059269 |          1 | SellerA      | picked             | sukses pengiriman        | 2025-01-17            |
+| AWB0061549 |          1 | SellerA      | picked             | lost in transit          | 2025-05-25            |
+| AWB0061774 |          1 | SellerA      | picked             | sukses pengiriman        | 2025-08-20            |
+| AWB0062787 |          1 | SellerA      | picked             | sukses pengiriman        | 2025-04-19            |
+| AWB0063100 |          1 | SellerA      | picked             | sukses pengiriman        | 2025-08-02            |
+| AWB0067247 |          1 | SellerA      | picked             | sukses pengiriman        | 2025-10-20            |
+| AWB0067484 |          1 | SellerA      | picked             | barang hilang            | 2025-01-22            |
+| AWB0068414 |          1 | SellerA      | picked             | ditolak penerima         | 2025-09-06            |
+| AWB0073381 |          1 | SellerA      | picked             | dalam pengiriman         | 2025-03-06            |
+| AWB0077965 |          1 | SellerA      | picked             | diterima                 | 2025-01-09            |
+| AWB0079977 |          1 | SellerA      | picked             | sukses pengiriman        | 2025-08-23            |
+| AWB0086689 |          1 | SellerA      | picked             | dalam pengiriman         | 2025-06-28            |
+| AWB0088468 |          1 | SellerA      | picked             | penerima palsu           | 2025-12-19            |
+| AWB0089246 |          1 | SellerA      | picked             | dalam pengiriman         | 2025-02-06            |
+| AWB0095182 |          1 | SellerA      | shipment not ready | NULL                     | 2025-02-25            |
+| AWB0096223 |          1 | SellerA      | picked             | sukses pengiriman        | 2025-07-07            |
++------------+------------+--------------+--------------------+--------------------------+-----------------------+
+33 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> CALL logistik_db.sp_shipper_get_shipments('AWB_MILIK_A');
+Empty set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> CALL logistik_db.sp_shipper_get_shipments('AWB0002515');
++------------+------------+--------------+--------------------+-----------------+-----------------------+
+| awb        | shipper_id | shipper_name | pickup_status      | delivery_status | requested_pickup_date |
++------------+------------+--------------+--------------------+-----------------+-----------------------+
+| AWB0002515 |          1 | SellerA      | shipment not ready | NULL            | 2025-03-28            |
++------------+------------+--------------+--------------------+-----------------+-----------------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> CALL logistik_db.sp_shipper_get_shipments('AWB0000822');
+Empty set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT awb FROM logistik_db.shipments LIMIT 5;
+ERROR 1142 (42000): SELECT command denied to user 'lt_shipper_a_demo'@'localhost' for table 'shipments'
+mysql> SELECT * FROM logistik_db.shippers LIMIT 5;
+ERROR 1142 (42000): SELECT command denied to user 'lt_shipper_a_demo'@'localhost' for table 'shippers'
+mysql> SELECT * FROM logistik_db.user_shipper_access;
+ERROR 1142 (42000): SELECT command denied to user 'lt_shipper_a_demo'@'localhost' for table 'user_shipper_access'
+mysql> SELECT * FROM logistik_db.stg_shipments LIMIT 1;
+ERROR 1142 (42000): SELECT command denied to user 'lt_shipper_a_demo'@'localhost' for table 'stg_shipments'
+mysql> 
+mysql> CALL logistik_db.sp_staff_get_shipments(NULL);
+ERROR 1370 (42000): execute command denied to user 'lt_shipper_a_demo'@'localhost' for routine 'logistik_db.sp_staff_get_shipments'
+mysql> CALL logistik_db.sp_get_shipments_by_branch('JKT', 5);
+ERROR 1370 (42000): execute command denied to user 'lt_shipper_a_demo'@'localhost' for routine 'logistik_db.sp_get_shipments_by_branch'
+mysql> 
+mysql> UPDATE logistik_db.shipments SET delivery_status_id = NULL WHERE 1 = 0;
+ERROR 1142 (42000): UPDATE command denied to user 'lt_shipper_a_demo'@'localhost' for table 'shipments'
+mysql> DELETE FROM logistik_db.shipments WHERE 1 = 0;
+ERROR 1142 (42000): DELETE command denied to user 'lt_shipper_a_demo'@'localhost' for table 'shipments'
+mysql> 
+mysql> SELECT destination_address FROM logistik_db.shipments WHERE 1 = 0;
+ERROR 1142 (42000): SELECT command denied to user 'lt_shipper_a_demo'@'localhost' for table 'shipments'
+mysql> SELECT shipper_address FROM logistik_db.shipper_addresses WHERE 1 = 0;
+ERROR 1142 (42000): SELECT command denied to user 'lt_shipper_a_demo'@'localhost' for table 'shipper_addresses'
+mysql> 
+mysql> SHOW SESSION STATUS LIKE 'Ssl_version';
++---------------+---------+
+| Variable_name | Value   |
++---------------+---------+
+| Ssl_version   | TLSv1.3 |
++---------------+---------+
+1 row in set (0.00 sec)
+
+mysql> SHOW SESSION STATUS LIKE 'Ssl_cipher';
++---------------+------------------------+
+| Variable_name | Value                  |
++---------------+------------------------+
+| Ssl_cipher    | TLS_AES_256_GCM_SHA384 |
++---------------+------------------------+
+1 row in set (0.00 sec)
+
+mysql> notee

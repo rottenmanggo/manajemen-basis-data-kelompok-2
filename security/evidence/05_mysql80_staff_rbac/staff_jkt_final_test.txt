@@ -1,0 +1,128 @@
+mysql> SELECT VERSION(), @@port, USER(), CURRENT_USER(), CURRENT_ROLE()\G
+*************************** 1. row ***************************
+     VERSION(): 8.0.46
+        @@port: 3307
+        USER(): lt_staff_jkt_demo@localhost
+CURRENT_USER(): lt_staff_jkt_demo@localhost
+CURRENT_ROLE(): `lt_role_staff`@`%`
+1 row in set (0.00 sec)
+
+mysql> CALL sp_staff_get_shipments(NULL);
++------------+---------------+--------------------+--------------------+---------------------------+-----------------------+
+| awb        | origin_branch | destination_branch | pickup_status      | delivery_status           | requested_pickup_date |
++------------+---------------+--------------------+--------------------+---------------------------+-----------------------+
+| AWB0000574 | JKT           | BTH                | picked             | manifest error            | 2025-07-02            |
+| AWB0001058 | JKT           | JKT                | picked             | sukses pengiriman         | 2025-08-27            |
+| AWB0001222 | JKT           | MKS                | picked             | sukses pengiriman         | 2025-03-19            |
+| AWB0001319 | JKT           | SBY                | picked             | sukses pengiriman         | 2025-03-02            |
+| AWB0001323 | JKT           | BDO                | picked             | sukses pengiriman         | 2025-03-05            |
+| AWB0002130 | JKT           | DPS                | picked             | proses verifikasi         | 2025-01-30            |
+| AWB0004338 | JKT           | JKT                | picked             | dalam pengiriman          | 2025-03-06            |
+| AWB0007130 | JKT           | MKS                | picked             | tidak ada di gudang       | 2025-03-24            |
+| AWB0007749 | JKT           | MDN                | picked             | sukses pengiriman         | 2025-04-21            |
+| AWB0008787 | JKT           | DPS                | picked             | tidak ada di gudang       | 2025-01-16            |
+| AWB0008867 | JKT           | SMG                | picked             | dalam pengiriman          | 2025-08-05            |
+| AWB0009661 | JKT           | SBY                | picked             | sukses pengiriman         | 2025-02-21            |
+| AWB0010050 | JKT           | LOP                | picked             | barang hilang             | 2025-08-29            |
+| AWB0012251 | JKT           | BTH                | picked             | pending inspection        | 2025-01-13            |
+| AWB0014425 | JKT           | BPN                | picked             | diterima                  | 2025-12-08            |
+| AWB0014530 | JKT           | BDO                | picked             | dalam pengiriman          | 2025-12-06            |
+| AWB0014953 | JKT           | PDG                | cancel order       | NULL                      | 2025-04-07            |
+| AWB0015007 | JKT           | MKS                | picked             | dokumen tidak lengkap     | 2025-05-09            |
+| AWB0015781 | JKT           | DPS                | picked             | barang hilang             | 2025-01-26            |
+| AWB0016302 | JKT           | BPN                | picked             | diterima                  | 2025-07-10            |
+| AWB0016886 | JKT           | MDN                | picked             | diterima                  | 2025-09-02            |
+| AWB0017503 | JKT           | SBY                | picked             | tidak ada di gudang       | 2025-02-06            |
+| AWB0020331 | JKT           | JKT                | picked             | sukses pengiriman         | 2025-02-07            |
+| AWB0022262 | JKT           | SOQ                | picked             | diterima                  | 2025-03-19            |
+| AWB0025356 | JKT           | SBY                | picked             | sukses pengiriman         | 2025-11-07            |
+| AWB0027806 | JKT           | SMG                | picked             | pending inspection        | 2025-07-07            |
+| AWB0028675 | JKT           | SMG                | picked             | lost in transit           | 2025-08-05            |
+| AWB0028922 | JKT           | JOG                | picked             | sukses pengiriman         | 2025-04-23            |
+| AWB0032142 | JKT           | SOQ                | shipment not ready | NULL                      | 2025-02-16            |
+| AWB0033076 | JKT           | MKS                | picked             | diterima                  | 2025-04-05            |
+| AWB0034287 | JKT           | JKT                | picked             | dalam pengiriman          | 2025-04-29            |
+| AWB0034497 | JKT           | MDN                | picked             | barang terlarang          | 2025-04-13            |
+| AWB0037588 | JKT           | BDO                | picked             | dalam pengiriman          | 2025-06-04            |
+| AWB0038869 | JKT           | PLM                | picked             | pending inspection        | 2025-08-01            |
+| AWB0041332 | JKT           | SBY                | picked             | dalam pengiriman          | 2025-12-16            |
+| AWB0042991 | JKT           | PDG                | picked             | dalam pengiriman          | 2025-05-29            |
+| AWB0044035 | JKT           | PLM                | picked             | fake delivery attempt     | 2025-06-26            |
+| AWB0044953 | JKT           | PDG                | picked             | dalam pengiriman          | 2025-07-08            |
+| AWB0049661 | JKT           | PLM                | picked             | barang hilang             | 2025-07-11            |
+| AWB0051686 | JKT           | SOQ                | picked             | sukses pengiriman         | 2025-03-22            |
+| AWB0051744 | JKT           | JOG                | picked             | barang tertahan bea cukai | 2025-08-15            |
+| AWB0054569 | JKT           | PLM                | picked             | diterima                  | 2025-06-10            |
+| AWB0056430 | JKT           | JKT                | picked             | tertahan di gudang        | 2025-02-15            |
+| AWB0057937 | JKT           | MDN                | picked             | diterima                  | 2025-12-13            |
+| AWB0058117 | JKT           | DPS                | picked             | dalam pengiriman          | 2025-11-01            |
+| AWB0059976 | JKT           | BPN                | reschedule pickup  | NULL                      | 2025-09-08            |
+| AWB0061005 | JKT           | LOP                | picked             | diterima                  | 2025-01-31            |
+| AWB0061461 | JKT           | MKS                | picked             | sukses pengiriman         | 2025-08-06            |
+| AWB0061770 | JKT           | JOG                | picked             | sukses pengiriman         | 2025-02-27            |
+| AWB0062661 | JKT           | MDN                | picked             | diterima                  | 2025-03-20            |
+| AWB0063793 | JKT           | PDG                | picked             | diterima                  | 2025-02-08            |
+| AWB0064274 | JKT           | SOQ                | picked             | diterima                  | 2025-03-20            |
+| AWB0069770 | JKT           | SOQ                | picked             | sukses pengiriman         | 2025-12-29            |
+| AWB0072020 | JKT           | JOG                | picked             | barang terlarang          | 2025-11-05            |
+| AWB0073315 | JKT           | PDG                | picked             | diterima                  | 2025-10-17            |
+| AWB0074337 | JKT           | PDG                | picked             | diterima                  | 2025-06-27            |
+| AWB0077652 | JKT           | PLM                | picked             | barang terlarang          | 2025-09-26            |
+| AWB0078057 | JKT           | PNK                | picked             | diterima                  | 2025-05-16            |
+| AWB0079977 | JKT           | SMG                | picked             | sukses pengiriman         | 2025-08-23            |
+| AWB0080918 | JKT           | BPN                | picked             | dalam pengiriman          | 2025-03-28            |
+| AWB0084005 | JKT           | LOP                | picked             | manifest tidak ditemukan  | 2025-04-13            |
+| AWB0084334 | JKT           | SMG                | picked             | dalam pengiriman          | 2025-05-28            |
+| AWB0084700 | JKT           | BTH                | picked             | dokumen tidak lengkap     | 2025-08-22            |
+| AWB0088477 | JKT           | LOP                | shipment not ready | NULL                      | 2025-12-18            |
+| AWB0088544 | JKT           | PLM                | shipment not ready | NULL                      | 2025-05-23            |
+| AWB0094954 | JKT           | JOG                | reschedule pickup  | NULL                      | 2025-10-13            |
+| AWB0098400 | JKT           | SOQ                | shipment not ready | NULL                      | 2025-08-31            |
+| AWB0098423 | JKT           | MKS                | shipment not ready | NULL                      | 2025-11-06            |
++------------+---------------+--------------------+--------------------+---------------------------+-----------------------+
+68 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> SELECT * FROM v_staff_shipments LIMIT 5;
+ERROR 1142 (42000): SELECT command denied to user 'lt_staff_jkt_demo'@'localhost' for table 'v_staff_shipments'
+mysql> 
+mysql> SELECT awb FROM shipments LIMIT 5;
+ERROR 1142 (42000): SELECT command denied to user 'lt_staff_jkt_demo'@'localhost' for table 'shipments'
+mysql> SELECT * FROM user_branch_access;
+ERROR 1142 (42000): SELECT command denied to user 'lt_staff_jkt_demo'@'localhost' for table 'user_branch_access'
+mysql> SELECT * FROM stg_shipments LIMIT 1;
+ERROR 1142 (42000): SELECT command denied to user 'lt_staff_jkt_demo'@'localhost' for table 'stg_shipments'
+mysql> SELECT * FROM log_audit LIMIT 1;
+ERROR 1142 (42000): SELECT command denied to user 'lt_staff_jkt_demo'@'localhost' for table 'log_audit'
+mysql> 
+mysql> CALL sp_get_shipments_by_branch('PLM', 5);
+ERROR 1370 (42000): execute command denied to user 'lt_staff_jkt_demo'@'localhost' for routine 'logistik_db.sp_get_shipments_by_branch'
+mysql> 
+mysql> UPDATE shipments SET delivery_status_id = NULL WHERE 1 = 0;
+ERROR 1142 (42000): UPDATE command denied to user 'lt_staff_jkt_demo'@'localhost' for table 'shipments'
+mysql> DELETE FROM shipments WHERE 1 = 0;
+ERROR 1142 (42000): DELETE command denied to user 'lt_staff_jkt_demo'@'localhost' for table 'shipments'
+mysql> 
+mysql> SELECT destination_address FROM shipments WHERE 1 = 0;
+ERROR 1142 (42000): SELECT command denied to user 'lt_staff_jkt_demo'@'localhost' for table 'shipments'
+mysql> SELECT shipper_address FROM shipper_addresses WHERE 1 = 0;
+ERROR 1142 (42000): SELECT command denied to user 'lt_staff_jkt_demo'@'localhost' for table 'shipper_addresses'
+mysql> 
+mysql> SHOW SESSION STATUS LIKE 'Ssl_version';
++---------------+---------+
+| Variable_name | Value   |
++---------------+---------+
+| Ssl_version   | TLSv1.3 |
++---------------+---------+
+1 row in set (0.00 sec)
+
+mysql> SHOW SESSION STATUS LIKE 'Ssl_cipher';
++---------------+------------------------+
+| Variable_name | Value                  |
++---------------+------------------------+
+| Ssl_cipher    | TLS_AES_256_GCM_SHA384 |
++---------------+------------------------+
+1 row in set (0.00 sec)
+
+mysql> notee
