@@ -1,0 +1,185 @@
+mysql> SELECT VERSION(), @@port, USER(), CURRENT_USER(), CURRENT_ROLE()\G
+*************************** 1. row ***************************
+     VERSION(): 8.0.46
+        @@port: 3307
+        USER(): lt_staff_plm_demo@localhost
+CURRENT_USER(): lt_staff_plm_demo@localhost
+CURRENT_ROLE(): `lt_role_staff`@`%`
+1 row in set (0.00 sec)
+
+mysql> CALL logistik_db.sp_staff_get_shipments('PLM');
++------------+---------------+--------------------+--------------------+---------------------------+-----------------------+
+| awb        | origin_branch | destination_branch | pickup_status      | delivery_status           | requested_pickup_date |
++------------+---------------+--------------------+--------------------+---------------------------+-----------------------+
+| AWB0000656 | PLM           | BPN                | picked             | sukses pengiriman         | 2025-02-14            |
+| AWB0001431 | PLM           | MDN                | picked             | sukses pengiriman         | 2025-03-10            |
+| AWB0002105 | PLM           | MDN                | picked             | sukses pengiriman         | 2025-03-16            |
+| AWB0002181 | PLM           | PNK                | picked             | dalam pengiriman          | 2025-08-29            |
+| AWB0003254 | PLM           | LOP                | picked             | barang hilang             | 2025-11-25            |
+| AWB0004368 | PLM           | SBY                | picked             | dalam pengiriman          | 2025-10-30            |
+| AWB0006176 | PLM           | MKS                | pickup failed      | NULL                      | 2025-05-13            |
+| AWB0011896 | PLM           | BPN                | picked             | delay pengiriman          | 2025-04-16            |
+| AWB0012086 | PLM           | LOP                | picked             | dokumen tidak lengkap     | 2025-01-14            |
+| AWB0013936 | PLM           | SBY                | picked             | dalam pengiriman          | 2025-01-12            |
+| AWB0014779 | PLM           | SOQ                | picked             | sukses pengiriman         | 2025-05-08            |
+| AWB0016362 | PLM           | MDN                | picked             | sukses pengiriman         | 2025-07-27            |
+| AWB0019838 | PLM           | JOG                | picked             | lost in transit           | 2025-02-13            |
+| AWB0022825 | PLM           | SOQ                | picked             | tertahan di gudang        | 2025-05-06            |
+| AWB0023415 | PLM           | PDG                | picked             | diterima                  | 2025-03-15            |
+| AWB0024627 | PLM           | PDG                | picked             | sukses pengiriman         | 2025-01-14            |
+| AWB0026754 | PLM           | DPS                | picked             | dalam pengiriman          | 2025-01-19            |
+| AWB0027544 | PLM           | PDG                | picked             | sukses pengiriman         | 2025-03-28            |
+| AWB0027725 | PLM           | BDO                | picked             | diterima                  | 2025-09-14            |
+| AWB0027785 | PLM           | SMG                | picked             | diterima                  | 2025-04-12            |
+| AWB0029870 | PLM           | SMG                | picked             | sukses pengiriman         | 2025-06-12            |
+| AWB0030903 | PLM           | SMG                | picked             | proses verifikasi         | 2025-12-22            |
+| AWB0030960 | PLM           | BTH                | picked             | suspected fraud           | 2025-03-13            |
+| AWB0032072 | PLM           | PNK                | picked             | diterima                  | 2025-02-18            |
+| AWB0033563 | PLM           | PDG                | picked             | sukses pengiriman         | 2025-09-04            |
+| AWB0034364 | PLM           | SOQ                | picked             | sukses pengiriman         | 2025-10-17            |
+| AWB0034591 | PLM           | JKT                | picked             | dalam pengiriman          | 2025-08-14            |
+| AWB0036906 | PLM           | DPS                | picked             | diterima                  | 2025-03-05            |
+| AWB0037238 | PLM           | BTH                | picked             | sukses pengiriman         | 2025-07-12            |
+| AWB0038129 | PLM           | LOP                | picked             | diterima                  | 2025-08-11            |
+| AWB0042222 | PLM           | LOP                | picked             | manifest error            | 2025-03-10            |
+| AWB0044018 | PLM           | MDN                | picked             | sukses pengiriman         | 2025-07-20            |
+| AWB0046369 | PLM           | PNK                | picked             | diterima                  | 2025-05-21            |
+| AWB0048588 | PLM           | PDG                | picked             | penerima palsu            | 2025-04-26            |
+| AWB0051726 | PLM           | MKS                | picked             | dalam pengiriman          | 2025-06-01            |
+| AWB0053084 | PLM           | MKS                | picked             | diterima                  | 2025-09-09            |
+| AWB0054375 | PLM           | LOP                | picked             | barang tertahan bea cukai | 2025-02-15            |
+| AWB0056781 | PLM           | BPN                | shipment not ready | NULL                      | 2025-04-19            |
+| AWB0056835 | PLM           | MDN                | picked             | sukses pengiriman         | 2025-08-26            |
+| AWB0058245 | PLM           | SOQ                | picked             | diterima                  | 2025-10-29            |
+| AWB0060771 | PLM           | BPN                | picked             | dokumen tidak lengkap     | 2025-11-25            |
+| AWB0061122 | PLM           | MDN                | picked             | tertahan di gudang        | 2025-09-09            |
+| AWB0061242 | PLM           | SBY                | picked             | sukses pengiriman         | 2025-02-03            |
+| AWB0064833 | PLM           | BDO                | picked             | tertahan di gudang        | 2025-08-02            |
+| AWB0065352 | PLM           | JOG                | picked             | sukses pengiriman         | 2025-09-08            |
+| AWB0065586 | PLM           | SMG                | picked             | dalam pengiriman          | 2025-01-29            |
+| AWB0065644 | PLM           | BPN                | picked             | fake delivery attempt     | 2025-02-24            |
+| AWB0068941 | PLM           | MDN                | shipment not ready | NULL                      | 2025-10-16            |
+| AWB0069326 | PLM           | SOQ                | picked             | dalam pengiriman          | 2025-09-01            |
+| AWB0070173 | PLM           | DPS                | picked             | dalam pengiriman          | 2025-08-11            |
+| AWB0073909 | PLM           | BPN                | picked             | barang hilang             | 2025-03-17            |
+| AWB0075534 | PLM           | PDG                | picked             | diterima                  | 2025-10-11            |
+| AWB0076634 | PLM           | BPN                | picked             | barang terlarang          | 2025-11-07            |
+| AWB0076930 | PLM           | BDO                | picked             | sukses pengiriman         | 2025-09-02            |
+| AWB0079278 | PLM           | SMG                | picked             | dalam pengiriman          | 2025-12-15            |
+| AWB0082507 | PLM           | MDN                | picked             | proses verifikasi         | 2025-07-22            |
+| AWB0083007 | PLM           | MKS                | picked             | returned                  | 2025-03-18            |
+| AWB0086254 | PLM           | DPS                | picked             | dokumen tidak lengkap     | 2025-12-05            |
+| AWB0092992 | PLM           | JOG                | picked             | barang tertahan bea cukai | 2025-02-23            |
+| AWB0094485 | PLM           | PNK                | picked             | sukses pengiriman         | 2025-07-29            |
+| AWB0095602 | PLM           | BTH                | picked             | dalam pengiriman          | 2025-02-07            |
+| AWB0097107 | PLM           | BPN                | picked             | sukses pengiriman         | 2025-09-13            |
+| AWB0098444 | PLM           | PNK                | picked             | dalam pengiriman          | 2025-04-28            |
+| AWB0099837 | PLM           | JKT                | picked             | sukses pengiriman         | 2025-12-14            |
++------------+---------------+--------------------+--------------------+---------------------------+-----------------------+
+64 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> 
+mysql> CALL logistik_db.sp_staff_get_shipments('JKT');
+Empty set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> CALL logistik_db.sp_staff_get_shipments(NULL);
++------------+---------------+--------------------+--------------------+---------------------------+-----------------------+
+| awb        | origin_branch | destination_branch | pickup_status      | delivery_status           | requested_pickup_date |
++------------+---------------+--------------------+--------------------+---------------------------+-----------------------+
+| AWB0000656 | PLM           | BPN                | picked             | sukses pengiriman         | 2025-02-14            |
+| AWB0001431 | PLM           | MDN                | picked             | sukses pengiriman         | 2025-03-10            |
+| AWB0002105 | PLM           | MDN                | picked             | sukses pengiriman         | 2025-03-16            |
+| AWB0002181 | PLM           | PNK                | picked             | dalam pengiriman          | 2025-08-29            |
+| AWB0003254 | PLM           | LOP                | picked             | barang hilang             | 2025-11-25            |
+| AWB0004368 | PLM           | SBY                | picked             | dalam pengiriman          | 2025-10-30            |
+| AWB0006176 | PLM           | MKS                | pickup failed      | NULL                      | 2025-05-13            |
+| AWB0011896 | PLM           | BPN                | picked             | delay pengiriman          | 2025-04-16            |
+| AWB0012086 | PLM           | LOP                | picked             | dokumen tidak lengkap     | 2025-01-14            |
+| AWB0013936 | PLM           | SBY                | picked             | dalam pengiriman          | 2025-01-12            |
+| AWB0014779 | PLM           | SOQ                | picked             | sukses pengiriman         | 2025-05-08            |
+| AWB0016362 | PLM           | MDN                | picked             | sukses pengiriman         | 2025-07-27            |
+| AWB0019838 | PLM           | JOG                | picked             | lost in transit           | 2025-02-13            |
+| AWB0022825 | PLM           | SOQ                | picked             | tertahan di gudang        | 2025-05-06            |
+| AWB0023415 | PLM           | PDG                | picked             | diterima                  | 2025-03-15            |
+| AWB0024627 | PLM           | PDG                | picked             | sukses pengiriman         | 2025-01-14            |
+| AWB0026754 | PLM           | DPS                | picked             | dalam pengiriman          | 2025-01-19            |
+| AWB0027544 | PLM           | PDG                | picked             | sukses pengiriman         | 2025-03-28            |
+| AWB0027725 | PLM           | BDO                | picked             | diterima                  | 2025-09-14            |
+| AWB0027785 | PLM           | SMG                | picked             | diterima                  | 2025-04-12            |
+| AWB0029870 | PLM           | SMG                | picked             | sukses pengiriman         | 2025-06-12            |
+| AWB0030903 | PLM           | SMG                | picked             | proses verifikasi         | 2025-12-22            |
+| AWB0030960 | PLM           | BTH                | picked             | suspected fraud           | 2025-03-13            |
+| AWB0032072 | PLM           | PNK                | picked             | diterima                  | 2025-02-18            |
+| AWB0033563 | PLM           | PDG                | picked             | sukses pengiriman         | 2025-09-04            |
+| AWB0034364 | PLM           | SOQ                | picked             | sukses pengiriman         | 2025-10-17            |
+| AWB0034591 | PLM           | JKT                | picked             | dalam pengiriman          | 2025-08-14            |
+| AWB0036906 | PLM           | DPS                | picked             | diterima                  | 2025-03-05            |
+| AWB0037238 | PLM           | BTH                | picked             | sukses pengiriman         | 2025-07-12            |
+| AWB0038129 | PLM           | LOP                | picked             | diterima                  | 2025-08-11            |
+| AWB0042222 | PLM           | LOP                | picked             | manifest error            | 2025-03-10            |
+| AWB0044018 | PLM           | MDN                | picked             | sukses pengiriman         | 2025-07-20            |
+| AWB0046369 | PLM           | PNK                | picked             | diterima                  | 2025-05-21            |
+| AWB0048588 | PLM           | PDG                | picked             | penerima palsu            | 2025-04-26            |
+| AWB0051726 | PLM           | MKS                | picked             | dalam pengiriman          | 2025-06-01            |
+| AWB0053084 | PLM           | MKS                | picked             | diterima                  | 2025-09-09            |
+| AWB0054375 | PLM           | LOP                | picked             | barang tertahan bea cukai | 2025-02-15            |
+| AWB0056781 | PLM           | BPN                | shipment not ready | NULL                      | 2025-04-19            |
+| AWB0056835 | PLM           | MDN                | picked             | sukses pengiriman         | 2025-08-26            |
+| AWB0058245 | PLM           | SOQ                | picked             | diterima                  | 2025-10-29            |
+| AWB0060771 | PLM           | BPN                | picked             | dokumen tidak lengkap     | 2025-11-25            |
+| AWB0061122 | PLM           | MDN                | picked             | tertahan di gudang        | 2025-09-09            |
+| AWB0061242 | PLM           | SBY                | picked             | sukses pengiriman         | 2025-02-03            |
+| AWB0064833 | PLM           | BDO                | picked             | tertahan di gudang        | 2025-08-02            |
+| AWB0065352 | PLM           | JOG                | picked             | sukses pengiriman         | 2025-09-08            |
+| AWB0065586 | PLM           | SMG                | picked             | dalam pengiriman          | 2025-01-29            |
+| AWB0065644 | PLM           | BPN                | picked             | fake delivery attempt     | 2025-02-24            |
+| AWB0068941 | PLM           | MDN                | shipment not ready | NULL                      | 2025-10-16            |
+| AWB0069326 | PLM           | SOQ                | picked             | dalam pengiriman          | 2025-09-01            |
+| AWB0070173 | PLM           | DPS                | picked             | dalam pengiriman          | 2025-08-11            |
+| AWB0073909 | PLM           | BPN                | picked             | barang hilang             | 2025-03-17            |
+| AWB0075534 | PLM           | PDG                | picked             | diterima                  | 2025-10-11            |
+| AWB0076634 | PLM           | BPN                | picked             | barang terlarang          | 2025-11-07            |
+| AWB0076930 | PLM           | BDO                | picked             | sukses pengiriman         | 2025-09-02            |
+| AWB0079278 | PLM           | SMG                | picked             | dalam pengiriman          | 2025-12-15            |
+| AWB0082507 | PLM           | MDN                | picked             | proses verifikasi         | 2025-07-22            |
+| AWB0083007 | PLM           | MKS                | picked             | returned                  | 2025-03-18            |
+| AWB0086254 | PLM           | DPS                | picked             | dokumen tidak lengkap     | 2025-12-05            |
+| AWB0092992 | PLM           | JOG                | picked             | barang tertahan bea cukai | 2025-02-23            |
+| AWB0094485 | PLM           | PNK                | picked             | sukses pengiriman         | 2025-07-29            |
+| AWB0095602 | PLM           | BTH                | picked             | dalam pengiriman          | 2025-02-07            |
+| AWB0097107 | PLM           | BPN                | picked             | sukses pengiriman         | 2025-09-13            |
+| AWB0098444 | PLM           | PNK                | picked             | dalam pengiriman          | 2025-04-28            |
+| AWB0099837 | PLM           | JKT                | picked             | sukses pengiriman         | 2025-12-14            |
++------------+---------------+--------------------+--------------------+---------------------------+-----------------------+
+64 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> SELECT awb FROM logistik_db.shipments LIMIT 5;
+ERROR 1142 (42000): SELECT command denied to user 'lt_staff_plm_demo'@'localhost' for table 'shipments'
+mysql> SELECT * FROM logistik_db.user_branch_access;
+ERROR 1142 (42000): SELECT command denied to user 'lt_staff_plm_demo'@'localhost' for table 'user_branch_access'
+mysql> CALL logistik_db.sp_get_shipments_by_branch('JKT', 5);
+ERROR 1370 (42000): execute command denied to user 'lt_staff_plm_demo'@'localhost' for routine 'logistik_db.sp_get_shipments_by_branch'
+mysql> 
+mysql> SHOW SESSION STATUS LIKE 'Ssl_version';
++---------------+---------+
+| Variable_name | Value   |
++---------------+---------+
+| Ssl_version   | TLSv1.3 |
++---------------+---------+
+1 row in set (0.00 sec)
+
+mysql> SHOW SESSION STATUS LIKE 'Ssl_cipher';
++---------------+------------------------+
+| Variable_name | Value                  |
++---------------+------------------------+
+| Ssl_cipher    | TLS_AES_256_GCM_SHA384 |
++---------------+------------------------+
+1 row in set (0.00 sec)
+
+mysql> notee

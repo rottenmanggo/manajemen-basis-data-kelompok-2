@@ -1,0 +1,64 @@
+mysql> SELECT VERSION(), @@port, USER(), CURRENT_USER(), CURRENT_ROLE()\G
+*************************** 1. row ***************************
+     VERSION(): 8.0.46
+        @@port: 3307
+        USER(): lt_courier_b_demo@localhost
+CURRENT_USER(): lt_courier_b_demo@localhost
+CURRENT_ROLE(): `lt_role_courier`@`%`
+1 row in set (0.00 sec)
+
+mysql> CALL logistik_db.sp_courier_get_shipments(NULL);
++------------+--------------------+---------------+-------------------+-----------------------+
+| awb        | destination_branch | pickup_status | delivery_status   | requested_pickup_date |
++------------+--------------------+---------------+-------------------+-----------------------+
+| AWB0000279 | SBY                | picked        | dalam pengiriman  | 2025-02-20            |
+| AWB0000574 | BTH                | picked        | manifest error    | 2025-07-02            |
+| AWB0000576 | DPS                | picked        | sukses pengiriman | 2025-05-29            |
+| AWB0000579 | PNK                | picked        | dalam pengiriman  | 2025-05-30            |
+| AWB0000586 | MDN                | picked        | dalam pengiriman  | 2025-07-30            |
++------------+--------------------+---------------+-------------------+-----------------------+
+5 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CALL logistik_db.sp_courier_get_shipments('AWB0000279');
++------------+--------------------+---------------+------------------+-----------------------+
+| awb        | destination_branch | pickup_status | delivery_status  | requested_pickup_date |
++------------+--------------------+---------------+------------------+-----------------------+
+| AWB0000279 | SBY                | picked        | dalam pengiriman | 2025-02-20            |
++------------+--------------------+---------------+------------------+-----------------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> CALL logistik_db.sp_courier_get_shipments('AWB0000088');
+Empty set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> 
+mysql> SELECT awb FROM logistik_db.shipments LIMIT 5;
+ERROR 1142 (42000): SELECT command denied to user 'lt_courier_b_demo'@'localhost' for table 'shipments'
+mysql> SELECT * FROM logistik_db.courier_assignments;
+ERROR 1142 (42000): SELECT command denied to user 'lt_courier_b_demo'@'localhost' for table 'courier_assignments'
+mysql> CALL logistik_db.sp_shipper_get_shipments(NULL);
+ERROR 1370 (42000): execute command denied to user 'lt_courier_b_demo'@'localhost' for routine 'logistik_db.sp_shipper_get_shipments'
+mysql> 
+mysql> SHOW SESSION STATUS LIKE 'Ssl_version';
++---------------+---------+
+| Variable_name | Value   |
++---------------+---------+
+| Ssl_version   | TLSv1.3 |
++---------------+---------+
+1 row in set (0.00 sec)
+
+mysql> SHOW SESSION STATUS LIKE 'Ssl_cipher';
++---------------+------------------------+
+| Variable_name | Value                  |
++---------------+------------------------+
+| Ssl_cipher    | TLS_AES_256_GCM_SHA384 |
++---------------+------------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> notee
