@@ -1,0 +1,49 @@
+Baris mentah: 1,519,204 | setelah dedup AWB: 1,000,000
+
+Shipper -> Shipper_Address
+   jumlah Shipper: 30 | maks nilai Shipper_Address per Shipper: 150 | min: 150
+   Berlaku (tiap Shipper hanya 1 Shipper_Address)? False
+
+Shipper_Address -> Shipper
+   jumlah Shipper_Address: 150 | maks nilai Shipper per Shipper_Address: 30 | min: 30
+   Berlaku (tiap Shipper_Address hanya 1 Shipper)? False
+
+Shipper_Address -> Origin_Branch
+   jumlah Shipper_Address: 150 | maks nilai Origin_Branch per Shipper_Address: 1 | min: 1
+   Berlaku (tiap Shipper_Address hanya 1 Origin_Branch)? True
+
+Destination_Address -> Destination_Branch
+   jumlah Destination_Address: 150 | maks nilai Destination_Branch per Destination_Address: 1 | min: 1
+   Berlaku (tiap Destination_Address hanya 1 Destination_Branch)? True
+
+Shipper -> Customer_Platform
+   jumlah Shipper: 30 | maks nilai Customer_Platform per Shipper: 10 | min: 10
+   Berlaku (tiap Shipper hanya 1 Customer_Platform)? False
+
+== Pola ketersediaan 4 milestone (1=ada, 0=NULL) x Delivery_Status N/A? ==
+status_NA   False  True 
+pola                    
+0000            0  90124
+1100        80000      0
+1110       120000      0
+1111       708439   1437
+
+== Pola milestone x Pickup_Status ==
+Pickup_Status  cancel order  picked  pickup failed  reschedule pickup  shipment not ready
+pola                                                                                     
+0000                   9960       0           9952              10072               60140
+1100                      0   80000              0                  0                   0
+1110                      0  120000              0                  0                   0
+1111                      0  709876              0                  0                   0
+
+== Contoh 10 alamat shipper & kota (setelah koma terakhir) ==
+   Jl. Urip Sumoharjo No. 89, Yogyakarta
+   Jl. Demang Lebar Daun No. 56, Palembang
+   Jl. Basuki Rahmat No. 45, Surabaya
+   Jl. Sultan Agung No. 23, Yogyakarta
+   Jl. Adisucipto No. 34, Yogyakarta
+   Jl. Ahmad Yani No. 45, Makassar
+   Jl. Sukajadi No. 34, Bandung
+   Jl. Ahmad Yani No. 45, Padang
+   Jl. Kolonel H Burlian No. 78, Palembang
+   Jl. Sudirman No. 123, Mataram

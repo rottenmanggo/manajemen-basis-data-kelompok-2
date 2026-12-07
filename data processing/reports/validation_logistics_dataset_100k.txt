@@ -1,0 +1,52 @@
+VALIDASI: logistics_dataset_100k_clean.csv
+Baris diperiksa: 100,000
+
+== Hasil per aturan (jumlah baris melanggar) ==
+V1 jumlah baris (harus 1.000.000 untuk combined)               100,000
+V2 AWB duplikat                                                      0
+V3 source_row duplikat                                               0
+V2 AWB kosong/pola salah                                             0
+V3 source_row bukan bilangan bulat positif                           0
+V4 NULL pada kolom wajib: AWB                                        0
+V4 NULL pada kolom wajib: Shipper                                    0
+V4 NULL pada kolom wajib: Shipper_Address                            0
+V4 NULL pada kolom wajib: Customer_Platform                          0
+V4 NULL pada kolom wajib: Payment_Method                             0
+V4 NULL pada kolom wajib: Origin_Branch                              0
+V4 NULL pada kolom wajib: Destination_Branch                         0
+V4 NULL pada kolom wajib: Destination_Address                        0
+V4 NULL pada kolom wajib: Requested_Pickup_Date                      0
+V4 NULL pada kolom wajib: Pickup_Status                              0
+V4 NULL pada kolom wajib: Actual_Pickup_Date                         0
+V4 NULL pada kolom wajib: Pickup_Delay_Days                          0
+V5 pola milestone tidak valid                                        0
+V6 format salah: Requested_Pickup_Date                               0
+V6 format salah: Actual_Pickup_Date                                  0
+V6 format salah: Inbound_Origin_Time                                 0
+V6 format salah: Outbound_Origin_Time                                0
+V6 format salah: Inbound_Dest_Time                                   0
+V6 format salah: Outbound_Dest_Time                                  0
+V7 delay != Actual - Requested                                       0
+V7 delay di luar 0-5                                                 0
+V8 urutan terbalik: Inbound_Origin_Time > Outbound_Origin_Time           0
+V8 urutan terbalik: Outbound_Origin_Time > Inbound_Dest_Time           0
+V8 urutan terbalik: Inbound_Dest_Time > Outbound_Dest_Time           0
+V9 kode cabang bukan 3 huruf kapital: Origin_Branch                  0
+V9 kode cabang bukan 3 huruf kapital: Destination_Branch             0
+
+== V10 jumlah nilai unik ==
+Shipper                                                             30
+Customer_Platform                                                   10
+Origin_Branch                                                       15
+Destination_Branch                                                  15
+Payment_Method                                                       2
+Pickup_Status                                                        5
+Delivery_Status                                                     28
+Shipper_Address                                                    150
+Destination_Address                                                150
+
+== V11 rekonsiliasi dengan file duplikat ==
+bersih + dibuang                                               100,000
+
+TOTAL pelanggaran: 0
+STATUS: LULUS, siap diimpor

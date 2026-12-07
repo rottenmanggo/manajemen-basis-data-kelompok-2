@@ -1,0 +1,6 @@
+IMPORT: sample_1000.csv
+Baris berhasil     : 1,000
+Baris gagal        : 0
+Jumlah di database : 1,000
+Waktu              : 0.1 detik (8,405 baris/detik)
+Ukuran batch       : 10,000

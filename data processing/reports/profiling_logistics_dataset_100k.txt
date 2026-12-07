@@ -1,0 +1,182 @@
+PROFILING: logistics_dataset_100k.csv
+Baris: 100,000 | Kolom: 17
+
+== NULL, spasi berlebih, panjang maksimum per kolom ==
+Kolom                             NULL  Spasi pinggir  Maks panjang
+AWB                                  0              0            10
+Shipper                              0              0             8
+Shipper_Address                      0              0            45
+Customer_Platform                    0              0            11
+Payment_Method                       0              0             7
+Origin_Branch                        0              0             3
+Destination_Branch                   0              0             3
+Destination_Address                  0              0            45
+Requested_Pickup_Date                0              0            10
+Pickup_Status                        0              0            18
+Actual_Pickup_Date                   0              0            10
+Pickup_Delay_Days                    0              0             3
+Inbound_Origin_Time              9,033              0            26
+Outbound_Origin_Time             9,033              0            26
+Inbound_Dest_Time               17,033              0            26
+Outbound_Dest_Time              29,033              0            26
+Delivery_Status                      0              0            29
+
+== Kolom kategorikal: jumlah nilai unik & distribusi ==
+
+Shipper: 30 nilai unik
+   'TokoA'                                   3,456
+   'SellerG'                                 3,410
+   'ShipperH'                                3,410
+   'ShipperD'                                3,392
+   'SellerC'                                 3,392
+   'ShipperC'                                3,375
+   'ShipperF'                                3,374
+   'ShipperE'                                3,371
+   'SellerF'                                 3,368
+   'TokoE'                                   3,367
+   'TokoB'                                   3,356
+   'ShipperG'                                3,346
+   'TokoC'                                   3,344
+   'VendorE'                                 3,336
+   'VendorB'                                 3,328
+   'ShipperB'                                3,326
+   'SellerA'                                 3,322
+   'ShipperA'                                3,319
+   'SellerE'                                 3,317
+   'SellerD'                                 3,317
+   'SellerJ'                                 3,315
+   'SellerH'                                 3,314
+   'ShipperI'                                3,311
+   'VendorA'                                 3,305
+   'VendorD'                                 3,297
+   'TokoD'                                   3,285
+   'SellerB'                                 3,278
+   'SellerI'                                 3,239
+   'VendorC'                                 3,238
+   'ShipperJ'                                3,192
+
+Customer_Platform: 10 nilai unik
+   'Mengantar'                              10,127
+   'Bukalapak'                              10,123
+   'Zalora'                                 10,096
+   'Blibli'                                 10,089
+   'TikTok Shop'                            10,046
+   'Shopee'                                 10,009
+   'Lazada'                                  9,936
+   'Bhinneka'                                9,919
+   'Tokopedia'                               9,883
+   'JD.ID'                                   9,772
+
+Payment_Method: 2 nilai unik
+   'Non-COD'                                50,022
+   'COD'                                    49,978
+
+Origin_Branch: 15 nilai unik
+   'JOG'                                     6,748
+   'SOQ'                                     6,737
+   'MKS'                                     6,719
+   'LOP'                                     6,710
+   'BTH'                                     6,704
+   'DPS'                                     6,701
+   'BDO'                                     6,700
+   'SBY'                                     6,661
+   'PLM'                                     6,659
+   'BPN'                                     6,643
+   'SMG'                                     6,633
+   'PNK'                                     6,622
+   'PDG'                                     6,617
+   'MDN'                                     6,579
+   'JKT'                                     6,567
+
+Destination_Branch: 15 nilai unik
+   'MKS'                                     6,744
+   'LOP'                                     6,719
+   'BTH'                                     6,716
+   'PLM'                                     6,708
+   'BDO'                                     6,706
+   'SBY'                                     6,706
+   'SOQ'                                     6,692
+   'DPS'                                     6,676
+   'PDG'                                     6,640
+   'JOG'                                     6,637
+   'MDN'                                     6,628
+   'PNK'                                     6,627
+   'BPN'                                     6,620
+   'JKT'                                     6,593
+   'SMG'                                     6,588
+
+Pickup_Status: 5 nilai unik
+   'picked'                                 90,967
+   'shipment not ready'                      6,028
+   'reschedule pickup'                       1,026
+   'cancel order'                            1,004
+   'pickup failed'                             975
+
+Delivery_Status: 28 nilai unik
+   'dalam pengiriman'                       20,136
+   'diterima'                               19,937
+   'sukses pengiriman'                      19,927
+   'N/A'                                     9,190
+   'pending inspection'                      2,072
+   'proses verifikasi'                       2,020
+   'tidak ada di gudang'                     2,020
+   'manifest tidak ditemukan'                2,016
+   'lost in transit'                         2,002
+   'dokumen tidak lengkap'                   2,000
+   'barang terlarang'                        1,996
+   'barang tertahan bea cukai'               1,979
+   'barang hilang'                           1,962
+   'tertahan di gudang'                      1,933
+   'fake delivery attempt'                   1,281
+   'delay pengiriman'                        1,265
+   'penerima palsu'                          1,261
+   'double claim'                            1,250
+   'routing error'                           1,234
+   'manifest error'                          1,231
+   'suspected fraud'                         1,208
+   'data tidak sesuai'                       1,205
+   'ditolak penerima'                          164
+   'penerima tidak ada di tempat'              162
+   'returned'                                  143
+   'no telp tidak dapat dihubungi'             142
+   'barang rusak'                              135
+   'alamat tidak ditemukan'                    129
+
+Shipper_Address: 150 alamat unik
+
+Destination_Address: 150 alamat unik
+
+== Rentang tanggal/waktu ==
+Requested_Pickup_Date                2025-01-01 00:00:00 s/d 2025-12-30 00:00:00   | tidak bisa di-parse: 0
+Actual_Pickup_Date                   2025-01-01 00:00:00 s/d 2026-01-04 00:00:00   | tidak bisa di-parse: 0
+Inbound_Origin_Time           2025-01-01 01:26:34.960868 s/d 2026-01-04 12:15:12.454342   | tidak bisa di-parse: 0
+Outbound_Origin_Time          2025-01-01 07:19:51.389993 s/d 2026-01-09 08:52:26.044286   | tidak bisa di-parse: 0
+Inbound_Dest_Time             2025-01-02 17:12:30.079959 s/d 2026-01-15 08:09:08.688504   | tidak bisa di-parse: 0
+Outbound_Dest_Time            2025-01-03 02:55:42.616167 s/d 2026-01-15 19:31:41.402925   | tidak bisa di-parse: 0
+
+== Pickup_Delay_Days ==
+Non-numerik: 0 | Nilai pecahan (bukan bulat): 0
+        0.0        31,332
+        1.0        31,488
+        2.0        31,272
+        3.0         2,964
+        4.0         1,488
+        5.0         1,456
+
+== Pickup_Status vs Actual_Pickup_Date NULL? ==
+   cancel order    Actual NULL=False        1,004
+   picked          Actual NULL=False       90,967
+   pickup failed   Actual NULL=False          975
+   reschedule pickup Actual NULL=False        1,026
+   shipment not ready Actual NULL=False        6,028
+
+== Anomali (DICATAT, tidak diperbaiki) ==
+   AWB tidak sesuai pola AWB+7 digit                          0
+   Delay != selisih (Actual - Requested)                      0
+   Actual_Pickup < Requested_Pickup                           0
+   Delay terisi tapi Actual_Pickup NULL                       0
+   Actual_Pickup terisi tapi Delay NULL                       0
+   Origin_Branch == Destination_Branch                    6,612
+   Urutan salah: Inbound_Origin_Time > Outbound_Origin_Time           0
+   Urutan salah: Outbound_Origin_Time > Inbound_Dest_Time           0
+   Urutan salah: Inbound_Dest_Time > Outbound_Dest_Time           0

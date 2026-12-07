@@ -1,0 +1,6 @@
+IMPORT: combined_clean.csv
+Baris berhasil     : 1,000,000
+Baris gagal        : 0
+Jumlah di database : 1,000,000
+Waktu              : 94.6 detik (10,568 baris/detik)
+Ukuran batch       : 10,000

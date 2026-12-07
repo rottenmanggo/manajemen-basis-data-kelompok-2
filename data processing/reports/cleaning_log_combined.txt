@@ -1,0 +1,28 @@
+CLEANING: combined.csv
+baris dibaca                                         1,519,204
+spasi dirapikan: AWB                                         0
+spasi dirapikan: Shipper                                     0
+spasi dirapikan: Shipper_Address                             0
+spasi dirapikan: Customer_Platform                           0
+spasi dirapikan: Payment_Method                              0
+spasi dirapikan: Origin_Branch                               0
+spasi dirapikan: Destination_Branch                          0
+spasi dirapikan: Destination_Address                         0
+spasi dirapikan: Requested_Pickup_Date                       0
+spasi dirapikan: Pickup_Status                               0
+spasi dirapikan: Actual_Pickup_Date                          0
+spasi dirapikan: Pickup_Delay_Days                           0
+spasi dirapikan: Inbound_Origin_Time                         0
+spasi dirapikan: Outbound_Origin_Time                        0
+spasi dirapikan: Inbound_Dest_Time                           0
+spasi dirapikan: Outbound_Dest_Time                          0
+spasi dirapikan: Delivery_Status                             0
+baris dipertahankan                                  1,000,000
+baris dibuang (AWB berulang)                           519,204
+format diubah: Requested_Pickup_Date                         0
+format diubah: Actual_Pickup_Date                            0
+format diubah: Inbound_Origin_Time                           0
+format diubah: Outbound_Origin_Time                          0
+format diubah: Inbound_Dest_Time                             0
+format diubah: Outbound_Dest_Time                            0
+Rekonsiliasi: dipertahankan + dibuang = dibaca            True
